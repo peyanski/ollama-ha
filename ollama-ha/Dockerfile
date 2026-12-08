@@ -1,16 +1,16 @@
 ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.19
 
 # Stage 1: Gather Ollama binaries
-FROM ollama/ollama:0.32.9 as builder
+FROM ollama/ollama:0.40.21 AS builder
 
 RUN mkdir -p /export/bin /export/lib
 RUN cp /bin/ollama /export/bin/ollama 2>/dev/null || true
 RUN cp /usr/bin/ollama /export/bin/ollama 2>/dev/null || true
 RUN cp /usr/local/bin/ollama /export/bin/ollama 2>/dev/null || true
 
-RUN cp -r /usr/lib/ollama/* /export/lib/ 2>/dev/null || true
-RUN cp -r /usr/local/lib/ollama/* /export/lib/ 2>/dev/null || true
-RUN cp -r /lib/ollama/* /export/lib/ 2>/dev/null || true
+RUN cp -a /usr/lib/ollama/* /export/lib/ 2>/dev/null || true
+RUN cp -a /usr/local/lib/ollama/* /export/lib/ 2>/dev/null || true
+RUN cp -a /lib/ollama/* /export/lib/ 2>/dev/null || true
 
 # Stage 2: Final App Image
 FROM ${BUILD_FROM}

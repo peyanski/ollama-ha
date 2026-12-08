@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.7
+
+- **Upgrade**: Ollama updated from **v0.32.9** to **v0.40.21** (latest stable).
+  - Adds support for newer model families (including Qwen 3.5/3.8/4, Gemma 4, LFM3, Medgemma 2, Nemotron 3.5, and decision models via `/v1/systemone`).
+  - Updates `llama.cpp` / `llama-server` (`b12973`), improves `/api/tags` and metadata caching performance, adds WebP image transcoding for `llama-server`, and fixes OpenAI-compatible endpoint sampler defaults.
+  - Note: Upstream Ollama dropped NVIDIA JetPack 5 support on ARM64 (JetPack 6 remains supported).
+
 ## 0.3.6
 
 - **Perf**: Optimized default memory limits for low-RAM hosts (Raspberry Pi/Mini PCs):
